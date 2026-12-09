@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  repolens:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: repolens
+    ports:
+      - "8080:8080"
+      - "11434:11434"
+    environment:
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen3:1.7b}
+      - AUTO_PULL_MODEL=${AUTO_PULL_MODEL:-true}
+      - REPOLENS_HOST=0.0.0.0
+      - REPOLENS_PORT=8080
+      - REPOLENS_DEFAULT_FOLDER=/workspace
+      - GITHUB_OAUTH_CLIENT_ID=${GITHUB_OAUTH_CLIENT_ID:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    volumes:
+      - ollama_data:/root/.ollama
+      - ${HOST_PROJECT_DIR:-.}:/workspace:ro
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
